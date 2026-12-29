@@ -1,0 +1,22 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Rex
+        run: curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --tarball
+      - run: rex version
+      - run: sh test/smoke.sh
